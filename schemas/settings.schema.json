@@ -313,6 +313,30 @@
             "type": "string"
           }
         },
+        "notifications": {
+          "title": "Notifications",
+          "description": "Settings for audio notifications.",
+          "markdownDescription": "Settings for audio notifications.\n\n- Category: `UI`\n- Requires restart: `no`\n- Default: `{}`",
+          "default": {},
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "title": "Enable Notifications",
+              "description": "Enable audio notifications when Gemini finishes a task.",
+              "markdownDescription": "Enable audio notifications when Gemini finishes a task.\n\n- Category: `UI`\n- Requires restart: `no`\n- Default: `false`",
+              "default": false,
+              "type": "boolean"
+            },
+            "sound": {
+              "title": "Notification Sound",
+              "description": "The sound to play. Can be a preset ('glass', 'ping', 'basso') or a path to a sound file.",
+              "markdownDescription": "The sound to play. Can be a preset ('glass', 'ping', 'basso') or a path to a sound file.\n\n- Category: `UI`\n- Requires restart: `no`\n- Default: `glass`",
+              "default": "glass",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
         "accessibility": {
           "title": "Accessibility",
           "description": "Accessibility settings.",

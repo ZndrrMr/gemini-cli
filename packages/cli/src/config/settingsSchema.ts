@@ -544,6 +544,37 @@ const SETTINGS_SCHEMA = {
         showInDialog: false,
         items: { type: 'string' },
       },
+      notifications: {
+        type: 'object',
+        label: 'Notifications',
+        category: 'UI',
+        requiresRestart: false,
+        default: {},
+        description: 'Settings for audio notifications.',
+        showInDialog: false,
+        properties: {
+          enabled: {
+            type: 'boolean',
+            label: 'Enable Notifications',
+            category: 'UI',
+            requiresRestart: false,
+            default: false,
+            description:
+              'Enable audio notifications when Gemini finishes a task.',
+            showInDialog: true,
+          },
+          sound: {
+            type: 'string',
+            label: 'Notification Sound',
+            category: 'UI',
+            requiresRestart: false,
+            default: 'glass',
+            description:
+              "The sound to play. Can be a preset ('glass', 'ping', 'basso') or a path to a sound file.",
+            showInDialog: true,
+          },
+        },
+      },
       accessibility: {
         type: 'object',
         label: 'Accessibility',

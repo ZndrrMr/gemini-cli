@@ -255,6 +255,15 @@ their corresponding top-level category object in your `settings.json` file.
     provided, the CLI cycles through these instead of the defaults.
   - **Default:** `[]`
 
+- **`ui.notifications.enabled`** (boolean):
+  - **Description:** Enable audio notifications when Gemini finishes a task.
+  - **Default:** `false`
+
+- **`ui.notifications.sound`** (string):
+  - **Description:** The sound to play. Can be a preset ('glass', 'ping',
+    'basso') or a path to a sound file.
+  - **Default:** `"glass"`
+
 - **`ui.accessibility.disableLoadingPhrases`** (boolean):
   - **Description:** Disable loading phrases for accessibility
   - **Default:** `false`

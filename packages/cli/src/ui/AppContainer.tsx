@@ -117,6 +117,7 @@ import { useAlternateBuffer } from './hooks/useAlternateBuffer.js';
 import { useSettings } from './contexts/SettingsContext.js';
 import { enableSupportedProtocol } from './utils/kittyProtocolDetector.js';
 import { enableBracketedPaste } from './utils/bracketedPaste.js';
+import { SoundPlayer } from '../utils/SoundPlayer.js';
 
 const WARNING_PROMPT_DURATION_MS = 1000;
 const QUEUE_ERROR_DISPLAY_DURATION_MS = 3000;
@@ -743,6 +744,20 @@ Logging in with Google... Restarting Gemini CLI to continue.
     addItem: historyManager.addItem,
     onApprovalModeChange: handleApprovalModeChange,
   });
+
+  // Audio Notifications
+  const prevStreamingState = useRef(streamingState);
+  useEffect(() => {
+    if (
+      settings.merged.ui?.notifications?.enabled &&
+      prevStreamingState.current !== StreamingState.Idle &&
+      streamingState === StreamingState.Idle
+    ) {
+      const sound = settings.merged.ui?.notifications?.sound || 'glass';
+      SoundPlayer.getInstance().play(sound);
+    }
+    prevStreamingState.current = streamingState;
+  }, [streamingState, settings.merged.ui?.notifications]);
 
   const {
     messageQueue,

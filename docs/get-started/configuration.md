@@ -257,7 +257,7 @@ their corresponding top-level category object in your `settings.json` file.
 
 - **`ui.notifications.enabled`** (boolean):
   - **Description:** Enable audio notifications when Gemini finishes a task.
-  - **Default:** `false`
+  - **Default:** `true`
 
 - **`ui.notifications.sound`** (string):
   - **Description:** The sound to play. Can be a preset ('glass', 'ping',

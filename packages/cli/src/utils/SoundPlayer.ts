@@ -22,6 +22,7 @@ export class SoundPlayer {
   }
 
   async play(sound: string): Promise<void> {
+    debugLogger.log(`[SoundPlayer] Requesting to play sound: ${sound}`);
     const platform = os.platform();
 
     // Resolve presets to system sounds where possible

@@ -558,7 +558,7 @@ const SETTINGS_SCHEMA = {
             label: 'Enable Notifications',
             category: 'UI',
             requiresRestart: false,
-            default: false,
+            default: true,
             description:
               'Enable audio notifications when Gemini finishes a task.',
             showInDialog: true,

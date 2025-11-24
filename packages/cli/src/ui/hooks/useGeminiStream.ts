@@ -1030,6 +1030,9 @@ export const useGeminiStream = (
                 );
               }
             } finally {
+              debugLogger.log(
+                `[useGeminiStream] Query ${queryId} processing finished.`,
+              );
               if (activeQueryIdRef.current === queryId) {
                 setIsResponding(false);
               }

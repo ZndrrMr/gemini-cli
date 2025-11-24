@@ -118,6 +118,7 @@ import { useSettings } from './contexts/SettingsContext.js';
 import { enableSupportedProtocol } from './utils/kittyProtocolDetector.js';
 import { enableBracketedPaste } from './utils/bracketedPaste.js';
 import { SoundPlayer } from '../utils/SoundPlayer.js';
+import { SystemNotification } from '../utils/SystemNotification.js';
 
 const WARNING_PROMPT_DURATION_MS = 1000;
 const QUEUE_ERROR_DISPLAY_DURATION_MS = 3000;
@@ -748,13 +749,17 @@ Logging in with Google... Restarting Gemini CLI to continue.
   // Audio Notifications
   const prevStreamingState = useRef(streamingState);
   useEffect(() => {
+    const notifications = settings.merged.ui?.notifications;
+    const enabled = notifications?.enabled ?? true;
     if (
-      settings.merged.ui?.notifications?.enabled &&
+      enabled &&
       prevStreamingState.current !== StreamingState.Idle &&
       streamingState === StreamingState.Idle
     ) {
-      const sound = settings.merged.ui?.notifications?.sound || 'glass';
+      debugLogger.log('[AppContainer] Task completed, triggering notification');
+      const sound = notifications?.sound || 'glass';
       SoundPlayer.getInstance().play(sound);
+      SystemNotification.show('Gemini CLI', 'Task Completed');
     }
     prevStreamingState.current = streamingState;
   }, [streamingState, settings.merged.ui?.notifications]);

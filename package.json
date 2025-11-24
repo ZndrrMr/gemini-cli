@@ -120,6 +120,7 @@
   },
   "dependencies": {
     "ink": "npm:@jrichman/ink@6.4.6",
+    "js-yaml": "^4.1.1",
     "latest-version": "^9.0.0",
     "simple-git": "^3.28.0"
   },

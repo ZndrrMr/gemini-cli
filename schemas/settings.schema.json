@@ -323,8 +323,8 @@
             "enabled": {
               "title": "Enable Notifications",
               "description": "Enable audio notifications when Gemini finishes a task.",
-              "markdownDescription": "Enable audio notifications when Gemini finishes a task.\n\n- Category: `UI`\n- Requires restart: `no`\n- Default: `false`",
-              "default": false,
+              "markdownDescription": "Enable audio notifications when Gemini finishes a task.\n\n- Category: `UI`\n- Requires restart: `no`\n- Default: `true`",
+              "default": true,
               "type": "boolean"
             },
             "sound": {
